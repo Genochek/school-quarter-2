@@ -167,7 +167,7 @@ summary::-webkit-details-marker {display:none}
   border-radius:999px;min-height:44px;max-width:100%;flex:none;vertical-align:middle;
   font-size:1rem;font-weight:580;line-height:1.23;letter-spacing:-.027em;
   color:var(--link);cursor:pointer;user-select:none;-webkit-user-select:none;
-  -webkit-touch-callout:none;touch-action:none;transition:transform .22s var(--spring),color .17s;
+  -webkit-touch-callout:none;touch-action:pan-y pinch-zoom;transition:transform .22s var(--spring),color .17s;
 }
 :is(.primary,.secondary,.icon-button,.search-button)::before,
 :is(.primary,.secondary,.icon-button,.search-button)::after {
@@ -175,9 +175,9 @@ summary::-webkit-details-marker {display:none}
   transition:transform .34s var(--spring),background-color .17s,box-shadow .24s,opacity .21s;
 }
 :is(.primary,.secondary,.icon-button,.search-button)::before {background:var(--button-bg);box-shadow:var(--base-shadow,none)}
-:is(.primary,.secondary,.icon-button,.search-button)::after {opacity:0;box-shadow:inset 0 0 0 1.5px #fff}
+:is(.primary,.secondary,.icon-button,.search-button)::after {opacity:0;box-shadow:inset 0 0 0 1px #ffffffd9}
 .primary {--button-bg:#066de1;--button-hover:#0265d7;--button-shine:#c7efff70;--base-shadow:0 2px 5px #1069d923,0 5px 13px #1069d910,inset 0 1px #ffffff38;color:white;min-height:50px;padding:0 23px;font-weight:610;letter-spacing:-.033em}
-.primary::before {border:1.4px solid #fffffff2}
+.primary::before {border:1px solid #ffffffd9}
 .primary:disabled {--button-bg:#e3e7ef;color:#596476;--base-shadow:none;cursor:default}
 .secondary {padding-inline:12px;--button-hover:#e2edfc}
 .icon-button {width:44px;height:44px;color:#495363}
@@ -199,15 +199,16 @@ kbd {font:inherit;font-size:.86rem;background:var(--canvas);border:1px solid var
 :is(.primary,.secondary,.icon-button,.search-button).button-held::before,
 :is(.primary,.secondary,.icon-button,.search-button).button-held::after {
   transform:var(--warp);
-  transition:transform .076s linear,box-shadow .17s,opacity .12s;
+  transition:transform .035s linear,box-shadow .17s,opacity .12s;
 }
 :is(.primary,.secondary,.icon-button,.search-button).button-held::before {
   background:radial-gradient(ellipse 47% 113% at var(--shine-x,50%) var(--shine-y,50%),var(--button-shine),transparent 96%),var(--button-hover);
 }
-.button-held::after {opacity:1}
+.button-held:not(.primary)::after {opacity:1}
+.primary.button-held::before {border-color:#ffffffee}
 .primary.button-held::before {box-shadow:0 5px 17px #1375db43,0 0 17px #99cdff5e}
-.button-held>.button-content {transform:var(--label-warp);transition:transform .074s linear}
-:is(.primary,.secondary,.icon-button,.search-button):focus-visible:active::before {background-color:var(--button-hover);box-shadow:inset 0 0 0 2px white}
+.button-held>.button-content {transform:var(--label-warp);transition:transform .035s linear}
+:is(.primary,.secondary,.icon-button,.search-button):focus-visible:active::before {background-color:var(--button-hover);box-shadow:inset 0 0 0 1px #ffffffcc}
 @media(max-width:680px){
   .search-button {padding:0;min-width:44px;color:#39475c;--button-bg:transparent;--base-shadow:none}
   .search-button .button-content {justify-content:center}
@@ -627,6 +628,14 @@ details[open]>summary:after {transform:rotate(225deg)}
 .nvp-notes{padding:14px 16px;margin:0 0 12px}
 .nvp-notes h2{font-size:17px;margin-bottom:6px}
 .nvp-notes p+p{margin-top:6px}
+.nvp-plan {margin-bottom:12px}
+.nvp-plan summary {display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;color:var(--link);padding:10px 0}
+.nvp-plan summary svg {transition:transform .2s var(--ease)}
+.nvp-plan[open] summary svg {transform:rotate(180deg)}
+.nvp-plan p {padding-bottom:5px}
+.nvp-notes a {display:block;padding-block:10px;overflow-wrap:anywhere}
+dialog {scroll-padding-top:65px}
+#sor input:user-invalid {border-color:var(--bad)}
 .nvp-notes a{text-decoration:underline;text-underline-offset:2px;color:var(--link)}
 .algebra-block-heading{padding:17px clamp(12px,3vw,23px);border-bottom:1px solid #dfe7f2}
 .algebra-block-heading h2{font-size:20px;font-weight:690;letter-spacing:-.025em}
@@ -789,7 +798,7 @@ select,#sor input{border:1px solid #d2dfef;border-radius:14px;background:white;c
  .shift-controls label {font-size:.875rem;padding-inline:6px}
  .shift-controls output {font-size:1rem}
  .shift-head select {width:100%}
- .algebra-page .lesson-nav {flex-direction:column}
+ .algebra-page .lesson-nav:not(.section-actions) {flex-direction:column}
  .algebra-sections b {font-size:.9rem}
 }
 
@@ -805,7 +814,7 @@ select,#sor input{border:1px solid #d2dfef;border-radius:14px;background:white;c
 @keyframes graph-slide {from{transform:translate(var(--curve-x),var(--curve-y))}to{transform:translate(0,0)}}
 
 @media(prefers-reduced-motion:no-preference) {
-  .sidebar,.workspace,.topbar,.hero-body,.hero-drawing,.reading-nav,.picker-buttons,.algebra-modes,.algebra-sections {transition-property:transform,visibility,margin-left,background-color,box-shadow;transition-duration:.3s;transition-timing-function:var(--ease)}
+  .sidebar,.topbar,.hero-body,.hero-drawing,.reading-nav,.picker-buttons,.algebra-modes,.algebra-sections {transition-property:transform,visibility,margin-left,background-color,box-shadow;transition-duration:.3s;transition-timing-function:var(--ease)}
   .sidebar[aria-hidden="false"] .nav-link {transition:background-color .18s,color .18s,box-shadow .2s,transform .2s var(--spring)}
   .menu-open .nav-group,.menu-open .resume-link,.menu-open .side-bottom {animation:surface-in .36s var(--ease)}
   .menu-open .subject-nav {animation-duration:.43s}
@@ -827,7 +836,7 @@ select,#sor input{border:1px solid #d2dfef;border-radius:14px;background:white;c
   .answer-letter,.primary,.primary:before,.algebra-sections a,.picker-buttons label,.algebra-modes a,.topic-row,.recall summary,.filters a,.breadcrumb a,.resume-link,.home-tools a,.nvp-notes a,details>summary,select {
     transition:transform .23s var(--spring),background-color .18s,color .17s,box-shadow .2s,border-color .2s;
   }
-  .primary.button-held:before {transition:transform .076s linear,box-shadow .17s}
+  .primary.button-held:before {transition:transform .035s linear,box-shadow .17s}
   .subject-icon,.card-arrow,.topic-row>svg,.topic-index,.recall summary>svg,.resume-link>svg,.primary>span>svg,.home-tools svg,.secondary svg,.search-button svg {transition:transform .24s var(--spring),color .18s,background .18s}
   .reading-nav .primary:disabled,.primary:disabled {transition:transform .14s var(--ease),color .18s}
   :is(.nav-link,.course-card,.topic-row,.filters a,.resume-link,.home-tools a,.algebra-sections a,.algebra-modes a,.picker-buttons label,summary,.answer:not(:has(:disabled))):active {transform:scale(.978)}
@@ -877,7 +886,10 @@ select,#sor input{border:1px solid #d2dfef;border-radius:14px;background:white;c
 .plot-key.at-origin:before {content:'Графики совпадают';color:var(--quiet)}
 .plot-key.at-origin>span+span {display:none}
 @media(max-width:680px){
-  .hero-drawing text {display:none}
+  .hero-drawing text,.hero-drawing foreignObject {display:none}
+  .hero .primary {white-space:nowrap;padding-inline:14px}
+  .hero .primary>span {gap:8px}
+  .hero-body {overflow-wrap:anywhere}
   .hero-drawing:not(.lesson-art),.hero .lesson-art {mask-image:linear-gradient(90deg,transparent 12%,#000 49%);-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 49%)}
   .hero-drawing:not(.lesson-art) {right:-23%}
   .hero:has(h2) .hero-body {max-width:78%}
@@ -889,6 +901,46 @@ select,#sor input{border:1px solid #d2dfef;border-radius:14px;background:white;c
   [data-page="learn"] .breadcrumb a:after,[data-page="quiz"] .breadcrumb a:after {display:none}
 }
 
+
+/* Chapter navigation and inline practice */
+.chapter-tabs a {font-weight:600}
+.chapter-tabs {justify-content:flex-start}
+.chapter-group {margin:16px 0}
+.chapter-entry {padding:22px clamp(16px,3.5vw,32px);outline:none;scroll-margin-top:4px}
+.chapter-entry:focus-visible {box-shadow:inset 3px 0 #0671de88}
+.recall-body article+article {border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.recall-body article h3 {padding:8px 0;border:0;background:none}
+.recall-body article .calculation {margin-bottom:0}
+.chapter-entry+.chapter-entry {border-top:1px solid var(--line)}
+.chapter-entry header {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chapter-entry h3 {font-size:clamp(1.25rem,2.2vw,1.52rem);line-height:1.21}
+.chapter-entry .lesson-idea {margin-top:6px}
+.chapter-entry .chapter-example {font-size:1.09rem;line-height:1.48;color:var(--text);margin:17px 0}
+.chapter-entry .self-check {border-bottom:0}
+.chapter-entry .self-check>summary {padding-bottom:4px;color:var(--link)}
+.chapter-entry .self-check[open]>summary {padding-bottom:14px}
+.chapter-entry .self-check[open] .practice-body {padding-bottom:0}
+.chapter .test-callout {margin:24px 0 16px}
+.section-actions {margin-block:18px 24px}
+.section-actions .secondary {padding-inline:8px}
+@media(max-width:730px) {
+  .chapter-entry {padding-block:12px 18px}
+  .chapter-entry .lesson-idea,.chapter-entry .chapter-example {font-size:1.035rem}
+  .chapter-tabs a {font-size:clamp(.83rem,3.8vw,1rem);white-space:nowrap}
+  .chapter-tabs {gap:2px;justify-content:space-between}
+  .chapter .subject-heading {margin-bottom:10px;gap:10px}
+  .chapter .subject-heading .primary {padding-inline:12px}
+  .section-actions {gap:4px}
+  .section-actions .primary {padding-inline:12px}
+  .section-actions .primary>span {gap:6px}
+  .section-actions .secondary {padding-inline:4px}
+  .section-actions .algebra-checked {font-size:.93rem}
+}
+@media(max-width:359px) {
+  .chapter .subject-heading h1 {font-size:1.5rem}
+  .section-actions .algebra-checked svg {display:none}
+  .section-actions .primary,.section-actions .secondary {font-size:.93rem}
+}
 
 </style>
 <!-- KaTeX
@@ -990,7 +1042,7 @@ const algebra = [
     'Оставь корень на одной стороне и возведи обе части в квадрат. Затем подставь каждый найденный кандидат в исходное уравнение.',
     'Из $\\sqrt{x + 2} = x$ получаются 2 и −1. Подходит только 2: квадратный корень при $x = -1$ равен 1.',
     ['Какой корень у $\\sqrt{x + 6} = x$?', ['−2','3','−2 и 3'], 1, 'После квадрата получаем 3 и −2. При $x = -2$ слева 2, а справа −2.'],
-    {formula:lines(tex`\sqrt{x+2}=x\Rightarrow x^2-x-2=0`)}),
+    {formula:lines(tex`\sqrt{x+2}=x\allowbreak \Rightarrow x^2-x-2=0`)}),
   lesson('substitute','ALG-2','Замена переменной','1.6','11.2.2.3',
     'Если в уравнении стоят выражение и его квадратный корень, замени корень на t. Сразу запиши условие $t \\ge 0$.',
     'В $x - 5\\sqrt{x} + 6 = 0$ замена $t = \\sqrt{x}$ даёт $t^2 - 5t + 6 = 0$. Отсюда t равно 2 или 3, а x равно 4 или 9.',
@@ -1015,13 +1067,13 @@ const chemistry = [
     'Анилин C₆H₅NH₂ слабее метиламина. В анилине пара электронов азота участвует в сопряжении с кольцом.',
     ['Какую частицу принимает амин в реакции с кислотой?', ['Протон','Хлорид-ион','Гидроксид-ион'], 0, 'Свободная электронная пара азота образует связь с H⁺.']),
   lesson('amino-structure','CHEM-11.2A','Как узнать аминокислоту','2.3–2.4','11.5.1.4 11.5.1.5 11.5.1.6',
-    'У α-аминокислот группы –NH₂ и –COOH связаны с одним и тем же атомом углерода.',
+    'У глицина и аланина группы –NH₂ и –COOH связаны с одним атомом углерода. Это α-аминокислоты.',
     'У аланина четыре разных заместителя при центральном C. У глицина два из них одинаковые, поэтому этот C не асимметричен.',
     ['Какие группы есть у глицина?', ['NH₂ и COOH','OH и CHO','Две группы NH₂'], 0, 'Аминогруппа и карбоксильная группа видны по обе стороны CH₂.']),
   lesson('amphoteric','CHEM-11.2A','Амфотерность аминокислот','2.5','11.5.1.7',
     'Группа –NH₂ принимает H⁺, группа –COOH отдаёт H⁺.',
     'У цвиттер-иона глицина два противоположных заряда. Их сумма равна нулю.',
-    ['Какая группа отдает протон при взаимодействии глицина со щёлочью?', ['Аминогруппа','Карбоксильная группа','Группа CH₂'], 1, 'Карбоксильная группа отдаёт протон и превращается в COO⁻.']),
+    ['Какая группа в H₂N–CH₂–COOH отдаёт протон при образовании цвиттер-иона?', ['Аминогруппа','Карбоксильная группа','Группа CH₂'], 1, 'От –COOH протон переходит к –NH₂. Получается ⁺H₃N–CH₂–COO⁻.']),
   lesson('peptide','CHEM-11.2A','Пептидная связь','2.6','11.5.1.8 11.5.1.9',
     'При соединении двух аминокислот образуется связь –CO–NH– и выделяется H₂O.',
     'В линейной цепи из трёх остатков две пептидные связи.',
@@ -1111,14 +1163,14 @@ const nvp = [
     ['Как называется промежуток между двумя людьми, стоящими друг за другом?', ['Фланг','Интервал','Дистанция'], 2, 'Промежуток в глубину строя называют дистанцией.']),
   lesson('users','NVP-4','Участники движения','5.2.1–5.2.2','',
     'Роль человека зависит от того, как он участвует в движении.',
-    'За рулём человек водитель. Вышел и пошёл по тротуару — пешеход.',
+    'Пока человек управляет машиной, он водитель. Когда идёт по тротуару, он пешеход.',
     ['Кто управляет автомобилем в задаче о движении?', ['Водитель','Пассажир','Пешеход'], 0, 'Водитель управляет транспортным средством.']),
   lesson('speed','NVP-4','Скорость и видимость','5.2.3','',
     'В учебной ситуации оцени видимость, покрытие и дорожную обстановку. Эти условия влияют на возможность вовремя остановиться.',
     'На мокром покрытии допустимая по знаку скорость может быть слишком высокой для текущих условий.',
     ['Как мокрая дорога влияет на тормозной путь?', ['Может увеличить','Может сократить при тех же условиях','Всегда оставляет прежним'], 0, 'Снижение сцепления может увеличить тормозной путь.']),
-  lesson('signals','NVP-4','Сигналы светофора','5.2.4','',
-    'Сначала определи, кому адресован сигнал.',
+  lesson('signals','NVP-4','Светофор и регулировщик','5.2.4','',
+    'Определи, кому адресован сигнал. Если указания регулировщика расходятся с сигналом светофора, выполняй указания регулировщика.',
     'Красный силуэт человека относится к пешеходам. Круглый красный сигнал транспортного светофора — к водителям.',
     ['Кому адресован красный силуэт человека?', ['Пешеходам','Водителям автобусов','Только регулировщику'], 0, 'Символ человека обозначает пешеходный сигнал.']),
   lesson('signs','NVP-4','Как различать дорожные знаки','5.2.5','',
@@ -1157,6 +1209,10 @@ const sections = {
   'NVP-3':'Отделение и определения к зачёту', 'NVP-4':'Правила дорожного движения'
 };
 
+const sectionIds = course => Object.keys(sections).filter(id=>course.lessons.some(l=>l.section===id));
+
+
+
 const key = 'school-quarter-2-v1';
 
 function load() {
@@ -1167,17 +1223,55 @@ function load() {
   }
 }
 
-const saved = load();
-const state = {
-  sor: saved.sor || {answers:{}, submitted:false},
-  algebraMode: saved.algebraMode || '',
-  last: saved.last || null,
-  positions: saved.positions || {},
-  seen: saved.seen || {},
-  savedTopics: saved.savedTopics || [],
-  attempts: saved.attempts || {},
-  results: saved.results || {}
-};
+// A bookmark or an unfinished quiz can outlive the curriculum that created it.
+function restoreState(saved) {
+  const list = value => Array.isArray(value) ? value : [];
+  const known = new Set(courses.flatMap(c=>c.lessons.map(l=>l.id)));
+  const sor = saved?.sor;
+  const answers=Object.fromEntries(Object.entries(sor?.answers || {}).filter(([,v])=>typeof v==='string'));
+  const clean = {
+    sor:{answers, submitted:sor?.submitted===true && Object.keys(answers).length>0},
+    algebraMode:['sor','variant'].includes(saved?.algebraMode)?saved.algebraMode:'',
+    resumeQuiz:saved?.resumeQuiz===true,
+    lastDetail:saved?.lastDetail===true,
+    last:courses.find(c=>c.id===saved?.last)?.id || null,
+    positions:{}, seen:{}, attempts:{}, results:{},
+    savedTopics:[...new Set(list(saved?.savedTopics).filter(id=>known.has(id)))]
+  };
+  for(const {id,lessons} of courses) {
+    const questions = new Map(lessons.map(l=>[l.id,l.question]));
+    const validIds = value=>[...new Set(list(value).filter(k=>questions.has(k)))];
+    if(questions.has(saved?.positions?.[id])) clean.positions[id]=saved.positions[id];
+    clean.seen[id]=validIds(saved?.seen?.[id]);
+    function picks(key,values) {
+      const q=questions.get(key);
+      const choices=list(values).filter(i=>Number.isInteger(i)&&i>=0&&i<q.choices.length);
+      return [...new Set(choices)].slice(0,Array.isArray(q.correct)?q.choices.length:1);
+    }
+    function validAnswers(source,keys) {
+      return Object.fromEntries(keys.map(k=>[k,picks(k,source?.[k])]).filter(([,v])=>v.length));
+    }
+    const result=saved?.results?.[id];
+    if(result) {
+      const answers=validAnswers(result.answers,[...questions.keys()]);
+      const keys=Object.keys(answers);
+      const wrong=keys.filter(k=>!score(questions.get(k),answers[k]));
+      if(keys.length) clean.results[id]={answers,wrong,right:keys.length-wrong.length,total:keys.length,retry:!!result.retry};
+    }
+    const attempt=saved?.attempts?.[id];
+    const ids=validIds(attempt?.ids);
+    if(!ids.length) continue;
+    const answers=validAnswers(attempt.answers,ids);
+    const cursor=ids.indexOf(attempt.ids[attempt.index]);
+    const firstMissing=ids.findIndex(k=>!answers[k]);
+    const index=cursor>=0 && (firstMissing<0||cursor<=firstMissing) ? cursor : firstMissing<0 ? ids.length-1 : firstMissing;
+    const selection=cursor===index?picks(ids[index],attempt.selection):[];
+    clean.attempts[id]={ids,answers,index,selection,retry:!!attempt.retry};
+  }
+  return clean;
+}
+
+const state=restoreState(load());
 
 function save() {
   try { localStorage.setItem(key, JSON.stringify(state)); }
@@ -1185,22 +1279,24 @@ function save() {
   return true;
 }
 
-function visit(course, lesson) {
-  state.last = course.id;
-  if(course.id==='algebra') state.algebraMode='';
+function visit(course, lesson, mode='lesson') {
+  state.last=course.id;
+  state.resumeQuiz=mode==='quiz';
+  if(mode!=='quiz') {
+    state.algebraMode=['variant','sor'].includes(mode)?mode:'';
+    state.lastDetail=mode==='lesson';
+  }
   state.positions[course.id] = lesson.id;
   save();
 }
 
-function complete(course, lesson) {
-  state.seen[course.id] ??= [];
-  if (!state.seen[course.id].includes(lesson.id)) state.seen[course.id].push(lesson.id);
-  save();
-}
-
-function progress(course) {
-  const seen = course.lessons.filter(lesson => state.seen[course.id]?.includes(lesson.id)).length;
-  return { seen, total:course.lessons.length, value:Math.round(100*seen/course.lessons.length) };
+function completeGroup(course, group) {
+  const groupIds=course.lessons.filter(l=>l.section===group).map(l=>l.id);
+  state.seen[course.id]=[...new Set([...state.seen[course.id],...groupIds])];
+  if(groupIds.length) {
+    const next=sectionIds(course).map(id=>course.lessons.find(l=>l.section===id && !state.seen[course.id].includes(l.id))).find(Boolean);
+    visit(course,next||course.lessons.find(l=>l.section===group),'section');
+  } else save();
 }
 
 const resume = (course) => course.lessons.find(x => x.id === state.positions[course.id]) || course.lessons[0];
@@ -1309,13 +1405,16 @@ function updateModel(box) {
 
 function bindButtonMotion() {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const selector='button:not(.scrim):not(:disabled), a.secondary';
+  const selector='button:not(.scrim), a.secondary';
+  const holdMs=80;
+  const slop=5;
   let active=null;
   let cancelled=null;
 
   // A projective transform keeps the opposite edge fixed. Horizontal pulls
   // recede, a downward pull brings the lower edge closer to the viewer.
   function follow(event) {
+    if(reduced.matches) return;
     const {button,bounds:{left,top,width:w,height:h},x0,y0}=active;
     const clamp=(v,m)=>Math.min(m,Math.max(-m,v));
     const x=Math.tanh((event.clientX-x0)/Math.min(w*.52,88));
@@ -1332,38 +1431,80 @@ function bindButtonMotion() {
   }
   function release(cancel=false) {
     if(!active) return;
-    const {button}=active;
+    const {button,timer}=active;
+    clearTimeout(timer);
     cancelled=cancel?button:null;
     button.classList.remove('button-held');
     active=null;
   }
-  document.addEventListener('pointerdown',event=>{
-    const button=event.target.closest(selector);
-    if (!button || active || event.button!==0 || !event.isPrimary) return;
+  function begin(button,point,id,touch) {
     cancelled=null;
-    if(reduced.matches) return;
-    let content=button.querySelector(':scope > span:only-child');
-    if (!content) {
-      content=document.createElement('span');
-      content.classList.add("button-content");
-      content.append(...button.childNodes);
-      button.append(content);
+    active={button,bounds:button.getBoundingClientRect(),id,x0:point.clientX,y0:point.clientY,touch,locked:!touch};
+    follow(point);
+    if(!reduced.matches) button.classList.add('button-held');
+  }
+  function outside({clientX:x,clientY:y}) {
+    const {left,top,right,bottom}=active.bounds;
+    return x<left||x>right||y<top||y>bottom;
+  }
+
+  // A swipe must be left to the native scroller from the very first move.
+  // Once the press wins, keep that decision until the finger lifts.
+  function touchStart(event) {
+    if(event.touches.length!==1 || active || this.disabled) return;
+    const point=event.touches[0];
+    begin(this,point,point.identifier,true);
+    active.start=event.timeStamp;
+    active.timer=setTimeout(()=>{if(active?.touch) active.locked=true},holdMs);
+  }
+  function touchMove(event) {
+    if(!active?.touch || active.button!==this || event.touches.length!==1) return;
+    const point=event.touches[0];
+    if(point.identifier!==active.id) return;
+    if(!active.locked && event.timeStamp-active.start<holdMs) {
+      const dx=Math.abs(point.clientX-active.x0), dy=Math.abs(point.clientY-active.y0);
+      if(Math.max(dx,dy)<slop) return;
+      if(dy>=dx) { release(true); return; }
     }
-    content.classList.add('button-content');
-    active={button,bounds:button.getBoundingClientRect(),id:event.pointerId,x0:event.clientX,y0:event.clientY};
-    follow(event);
-    button.classList.add('button-held');
+    active.locked=true;
+    if(event.cancelable) event.preventDefault();
+    active.dragged=true;
+    follow(point);
+  }
+  function touchEnd(event) {
+    if(!active?.touch || active.button!==this) return;
+    const point=Array.from(event.changedTouches).find(p=>p.identifier===active.id);
+    if(!point) return;
+    const cancel=outside(point);
+    const dragged=active.dragged;
+    release(cancel);
+    // Prevent a second compatibility click after handling a captured drag.
+    if((dragged||cancel) && event.cancelable) {
+      event.preventDefault();
+      if(!cancel && this.isConnected) this.click();
+    }
+  }
+  document.addEventListener('touchstart',event=>{
+    if(event.touches.length>1) release(true);
+  },{capture:true,passive:true});
+  document.addEventListener('touchcancel',()=>release(true),{capture:true,passive:true});
+  document.addEventListener('contextmenu',event=>{
+    if(active?.touch && active.button.contains(event.target)) event.preventDefault();
+  });
+
+  document.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch' && 'TouchEvent' in window) return;
+    const button=event.target.closest(selector);
+    if (!button || button.disabled || active || event.button!==0 || !event.isPrimary) return;
+    begin(button,event,event.pointerId,false);
     button.setPointerCapture(event.pointerId);
   });
   document.addEventListener('pointermove',event=>{
-    if (active?.id===event.pointerId) follow(event);
+    if (!active?.touch && active?.id===event.pointerId) follow(event);
   });
   for (const name of ['pointerup','pointercancel','lostpointercapture']) {
     document.addEventListener(name,event=>{
-      if (active?.id!==event.pointerId) return;
-      const {bounds}=active;
-      release(name!=='pointerup'||event.clientX<bounds.left || event.clientX>bounds.right ||
-        event.clientY<bounds.top || event.clientY>bounds.bottom);
+      if (!active?.touch && active?.id===event.pointerId) release(name!=='pointerup'||outside(event));
     });
   }
   window.addEventListener('blur',()=>release(true));
@@ -1374,6 +1515,23 @@ function bindButtonMotion() {
     event.stopImmediatePropagation();
     cancelled=null;
   },true);
+
+  // Only actual buttons need a blocking move listener. The rest of the page scrolls natively.
+  return function prepareButtons(root) {
+    if(active && !active.button.isConnected) release(true);
+    root.querySelectorAll(selector).forEach(button=>{
+      let content=button.querySelector(':scope > span:only-child');
+      if(!content) {
+        content=document.createElement('span');
+        content.append(...button.childNodes);
+        button.append(content);
+      }
+      content.classList.add('button-content');
+      button.addEventListener('touchstart',touchStart,{passive:true});
+      button.addEventListener('touchmove',touchMove,{passive:false});
+      button.addEventListener('touchend',touchEnd,{passive:false});
+    });
+  };
 }
 
 
@@ -1433,7 +1591,8 @@ function sorPractice({answers,submitted}) {
       }
       const control=choices?'<select required name="'+key+'"><option value="">Выбери</option>'+
         choices.map(v=>'<option '+(raw===v?'selected':'')+'>'+escape(v)+'</option>').join('')+'</select>':
-        '<input required maxlength="16" pattern=".*\\S.*" name="'+key+'" value="'+escape(raw)+'" placeholder="Число">';
+        '<input required maxlength="16" pattern="\\s*(?:\\+|-|−)?[0-9]+(?:[.,][0-9]+)?\\s*" title="Введи число без единиц измерения" '+
+        (key==='minimum'?'':'inputmode="decimal" ')+'name="'+key+'" value="'+escape(raw)+'" placeholder="Число">';
       return '<label><span>'+inlineText(label)+'</span>'+control+
         (submitted?'<small class="'+(ok?'correct':'incorrect')+'">'+(ok?'Верно':'Ответ '+escape(correct))+'</small>':'')+'</label>';
     }).join('');
@@ -1695,7 +1854,7 @@ function workedVariant() {
 function algebraPractice() {
   return [
     problem('а','Замена переменной',lines(tex`2x-5+6\sqrt{2x-5}=16`),
-      lines(tex`t = \sqrt{2x - 5}, t \ge  0`,tex`t^2 + 6t - 16 = 0`,tex`(t - 2)(t + 8) = 0`,tex`t = 2; t = -8 \notin  [0; +\infty )`,
+      lines(tex`t = \sqrt{2x - 5}, t \ge  0`,tex`t^2 + 6t - 16 = 0`,tex`(t - 2)(t + 8) = 0`,tex`t_1 = 2;\quad t_2 = -8 < 0`,
         tex`2x - 5 = 4 \Rightarrow  x = \frac92`,tex`4 + 6 \cdot  2 - 16 = 0 \;\checkmark`,tex`\text{ Ответ }: x = \frac92`)),
     problem('б','Система с корнем',lines(tex`\begin{cases}y=x-2\\\sqrt{x}=y\end{cases}`),
       lines(tex`\sqrt{x} = x - 2 \Rightarrow  x = (x - 2)^2`,tex`x^2 - 5x + 4 = 0`,tex`(x - 1)(x - 4) = 0`,tex`x = 1\quad \sqrt{1} = 1 \ne  -1`,tex`x = 4\quad \sqrt{4} = 2 = 4 - 2`,tex`\text{ Ответ }: (4; 2)`))
@@ -1798,7 +1957,7 @@ const formation=(vertical=false)=>Array.from({length:4},(_,i)=>
 const road=`<rect x="15" y="6" width="170" height="98" rx="12" fill="#4f6480"/>
   <path d="M20 25H180 M20 85H180" stroke="#fff" stroke-width="3"/>
   <path d="M20 55H180" stroke="#fff" stroke-width="3" stroke-dasharray="16 10"/>
-  <path d="M49 40h32l-7-6m7 6-7 6M151 70h-32l7-6m-7 6 7 6" fill="none" stroke="white" stroke-width="3"/>`;
+  <path d="M151 40h-32l7-6m-7 6 7 6M49 70h32l-7-6m7 6-7 6" fill="none" stroke="white" stroke-width="3"/>`;
 
 const molecularIcon=`<g fill="none" stroke="#77a0d6" stroke-width="1.25">
   <path d="M97 59 72 41 44 53M77 41l3-26m-9 25 3-25M97 59l26-11 20 17 28-10M97 59 91 85l-25 9M144 65l-5 28"/>
@@ -2021,8 +2180,7 @@ function bindInteractions(root) {
 
 
 function courseProgress(course) {
-  if(course.id!=='algebra') return progress(course);
-  const groups=[...new Set(course.lessons.map(l=>l.section))];
+  const groups=sectionIds(course);
   const seen=groups.filter(id=>sectionDone(course,id)).length;
   return {seen,total:groups.length,value:Math.round(seen/groups.length*100)};
 }
@@ -2032,13 +2190,15 @@ function sectionDone(course,id) {
 }
 
 const action = path => `data-route="${path}"`;
-const studyPath = (s,l) => s.id==='algebra' ? '/topics/algebra/'+l.section : `/learn/${s.id}/${l.id}`;
+const studyPath = (s,l) => `/learn/${s.id}/${l.id}`;
 const testLabel = s => s.id === 'nvp' ? 'Самопроверка к зачёту' : 'Тренировочный тест';
-const topicCount = n => `${n} ${n%100>=11&&n%100<=14?'тем':n%10===1?'тема':n%10>=2&&n%10<=4?'темы':'тем'}`;
+const topicCount = n => n+' раздела';
 
 function continuePath(course) {
+  if(state.resumeQuiz && state.attempts[course.id]) return '/quiz/'+course.id;
   if(course.id==='algebra' && ['variant','sor'].includes(state.algebraMode)) return '/topics/algebra/'+state.algebraMode;
-  return studyPath(course,resume(course));
+  if(state.lastDetail) return studyPath(course,resume(course));
+  return '/topics/'+course.id+'/'+resume(course).section;
 }
 
 function nav(route, course) {
@@ -2060,23 +2220,22 @@ function nav(route, course) {
     <section class="side-bottom">
       <div class="side-total"><span>Общий прогресс</span><strong data-percent="total">${total.value}%</strong></div>
       ${track(total.value,'Общий прогресс','total')}
-      <p>Пройдено ${total.seen} из ${total.total} тем</p>
+      <p>Пройдено ${total.seen} из ${total.total} разделов</p>
     </section>`;
 }
 
 function topbar(page, course, lesson) {
   const study=page==='learn';
   const coursePage=course&&['learn','topics','quiz','result','done'].includes(page);
-  const path=study||page==='quiz'||page==='result'||page==='done'?'/topics/'+course.id:'/';
+  const path=study?'/topics/'+course.id+'/'+lesson.section:
+    ['quiz','result','done'].includes(page)?'/topics/'+course.id:'/';
   const back=study||page==='quiz'||page==='result'||page==='done'?course.name:'Обзор';
-  const marked=study&&state.savedTopics.includes(lesson.id);
   const crumb=study?sections[lesson.section]:page==='quiz'?'Тест':page==='result'?'Результат':page==='done'?'Итоги':coursePage?course.name:page==='saved'?'Сложные темы':'Повторение';
   return `<div class="bar-inner">
     <button class="icon-button panel-toggle" data-action="menu" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">${icon('menu',22)}</button>
     <div class="breadcrumb">${page==='home'?`<span>11 класс</span><i></i><span>2 четверть</span>`:
       `<a href="#${path}">${icon('back',17)}${back}</a>${icon('chevron',13)}<span>${crumb}</span>`}</div>
     <div class="bar-tools">
-      ${study?`<button class="icon-button mark ${marked?'marked':''}" data-action="bookmark" aria-pressed="${marked}" aria-label="Сложная тема" title="${marked?'Убрать из сложных тем':'Добавить в сложные темы'}">${icon('bookmark',21)}</button>`:''}
       <button class="search-button" data-action="search" aria-label="Поиск по темам"><span class="button-content">${icon('search',19)}<span>Найти тему</span><kbd>/</kbd></span></button>
     </div></div>`;
 }
@@ -2103,15 +2262,25 @@ function home() {
   const feature=recent||courses[0];
   const current=resume(feature);
   const total=totalProgress();
-  const algebra=feature.id==='algebra';
-  const soch=!recent||(algebra&&state.algebraMode==='variant');
-  const sor=algebra&&state.algebraMode==='sor';
-  const title=soch?'Нулевой вариант':sor?'Степени и корни':algebra?sections[current.section]:current.title;
-  const note=soch?'5 заданий с решениями по шагам':sor?(state.sor.submitted?'Результат и разбор заданий':'7 заданий · 15 баллов'):algebra?feature.description:sections[current.section];
-  const part=soch?'СОЧ № 2':sor?'СОР № 1':algebra?'Тема '+current.section.at(-1)+' из 3':'Тема '+(feature.lessons.indexOf(current)+1)+' из '+feature.lessons.length;
+  const attempt=state.resumeQuiz && state.attempts[feature.id];
+  const mode=feature.id==='algebra'?state.algebraMode:'';
+  const groups=sectionIds(feature);
+  let title=sections[current.section], note=feature.description;
+  let part=`Раздел ${groups.indexOf(current.section)+1} из ${groups.length}`;
+  if(attempt) {
+    title=testLabel(feature);
+    note=`Вопрос ${attempt.index+1} из ${attempt.ids.length}`;
+    part=attempt.retry?'Работа над ошибками':'Тест';
+  } else if(!recent || mode==='variant') {
+    title='Нулевой вариант'; note='5 заданий с решениями по шагам'; part='СОЧ № 2';
+  } else if(mode==='sor') {
+    title='Степени и корни'; note=state.sor.submitted?'Результат и разбор заданий':'7 заданий · 15 баллов'; part='СОР № 1';
+  } else if(state.lastDetail) {
+    note=current.title;
+  }
   return `<main id="main" class="page dashboard" tabindex="-1">
     <div class="page-heading"><h1>Подготовка</h1>
-      <div class="home-total"><div><span>Пройдено ${total.seen} из ${total.total} тем</span><b data-percent="total">${total.value}%</b></div>${track(total.value,'Общий прогресс','total')}</div>
+      <div class="home-total"><div><span>Пройдено ${total.seen} из ${total.total} разделов</span><b data-percent="total">${total.value}%</b></div>${track(total.value,'Общий прогресс','total')}</div>
     </div>
     <section class="hero ${feature.id}">
       <div class="hero-body">
@@ -2120,7 +2289,7 @@ function home() {
         <p>${note}</p>
         ${primary(recent?'Продолжить':'Открыть вариант',action(recent?continuePath(feature):'/topics/algebra/variant'))}
       </div>
-      ${algebra?heroGraph():subjectArt(feature.id,current.id)}
+      ${feature.id==='algebra'?heroGraph():subjectArt(feature.id,current.id)}
     </section>
     <section class="subjects">
       <div class="section-head"><h2>Предметы</h2></div>
@@ -2133,38 +2302,78 @@ function home() {
   </main>`;
 }
 
-function topics(s, section) {
-  if (s.id==='algebra') return algebraTopics(s,section);
-  const p = progress(s);
-  const current = resume(s);
-  const groups = [...new Set(s.lessons.map(l=>l.section))];
-  const result = state.results[s.id];
-  return `<main id="main" class="page content-page topic-list" tabindex="-1">
+const tabLabels={
+  chemistry:['Амины','Белки и ДНК','Полимеры'],
+  geography:['Влияние','Качество среды','Проекты'],
+  nvp:['Строй и термины','ПДД']
+};
+
+function lessonBlock(l) {
+  const marked=state.savedTopics.includes(l.id);
+  return `<article class="chapter-entry" data-lesson="${l.id}" tabindex="-1">
+    <header><h3>${l.title}</h3>
+      <button class="icon-button mark ${marked?'marked':''}" data-action="bookmark" aria-pressed="${marked}" aria-label="Сложная тема · ${l.title}" title="${marked?'Убрать из сложных тем':'Добавить в сложные темы'}">${icon('bookmark',21)}</button>
+    </header>
+    <p class="lesson-idea">${l.idea}</p>
+    ${lessonFigure(l.id)}
+    ${l.formula?`<div class="formula">${l.formula}</div>`:''}
+    ${l.model?model(l.model):''}
+    <p class="chapter-example">${l.example}</p>
+    <details class="self-check"><summary>${icon('question',20)} Проверь себя ${icon('down',18)}</summary><form class="practice-body">${practice(l.question)}</form></details>
+  </article>`;
+}
+
+function entriesFor(s,active) {
+  return s.lessons.filter(l=>l.section===active).map(lessonBlock).join('');
+}
+
+function finishSection(course,active,next) {
+  const finished=sectionDone(course,active);
+  const target=next?'/topics/'+course.id+'/'+next:course.id==='algebra'?'/topics/algebra/sor':'/done/'+course.id;
+  return `<div class="lesson-nav section-actions">
+    ${finished?`<span class="algebra-checked">${icon('check',18)} Раздел пройден</span>`:`<button class="secondary" data-action="complete-section" data-group="${active}">${icon('check',18)} Отметить</button>`}
+    ${primary(next?'Дальше':course.id==='algebra'?'Решить СОР':'Завершить',action(target)+' data-advance="'+active+'"')}
+  </div>`;
+}
+
+function topics(s,section,focusId) {
+  if(s.id==='algebra') return algebraTopics(s,section,focusId);
+  const p=courseProgress(s);
+  const groups=sectionIds(s);
+  const active=groups.includes(section)?section:groups[0];
+  const index=groups.indexOf(active);
+  const result=state.results[s.id];
+  const quizLabel=state.attempts[s.id]?'Продолжить':s.id==='nvp'?'К зачёту':'К тесту';
+  return `<main id="main" class="page content-page topic-list chapter" tabindex="-1">
     <section class="subject-heading">
-      ${badge(s)}<div><h1>${s.name}</h1><p>${topicCount(p.total)} <i></i> ${s.id==='nvp'?'Зачёт':'Тренировочный тест'}</p></div>
-      ${s.id!=='nvp'?primary(state.positions[s.id]?'Продолжить':'Начать урок',action(studyPath(s,current))):primary('К зачёту',action('/quiz/'+s.id),'target')}
-      <div class="overview"><span>${p.seen} из ${p.total} тем</span>${track(p.value,'Прогресс изучения',s.id)}<strong data-percent="${s.id}">${p.value}%</strong></div>
+      ${badge(s)}<div><h1>${s.name}</h1><p>${topicCount(p.total)}</p></div>
+      ${primary(quizLabel,action('/quiz/'+s.id),'target')}
+      <div class="overview"><span>${p.seen} из ${p.total} разделов</span>${track(p.value,'Прогресс изучения',s.id)}<strong data-percent="${s.id}">${p.value}%</strong></div>
     </section>
-    ${s.id==='nvp'
-      ? groups.map(g=>`<details class="panel algebra-block collection-details" ${g==='NVP-3'?'open':''}>
-        <summary>${sections[g]}</summary>
-        ${s.lessons.filter(l=>l.section===g).map(l=>`<article class="worked-problem"><h3>${l.title}</h3><div class="problem-content"><p>${l.idea}</p>${lessonFigure(l.id)}<p>${l.example}</p></div></article>`).join('')}
-        <div class="group-action">${sectionDone(s,g)?'<span class="algebra-checked">Раздел пройден</span>':`<button class="primary" data-action="complete-section" data-group="${g}"><span>Завершить раздел ${icon('check',17)}</span></button>`}</div>
-      </details>`).join('')+`<section class="panel nvp-notes"><h2>Источники</h2><p><a href="https://sc0005-atbasar.edu.kz/public/files/2024/4/24/240424_234942_nvtp-11-klass.pdf#page=9">КТП школы Атбасара</a> · <a href="https://old.adilet.zan.kz/rus/docs/V2300033003">ПДД РК</a> · <a href="https://old.adilet.zan.kz/rus/docs/Z050000031_">Закон РК о противодействии экстремизму</a></p></section>`
-      : groups.map(g=>`<div class="panel topic-group"><h3>${sections[g]}</h3>${s.lessons.filter(l=>l.section===g).map(l=>topicRow(s,l)).join('')}</div>`).join('')}
+    <nav class="algebra-sections chapter-tabs" aria-label="Разделы">
+      ${groups.map((g,i)=>`<a href="#/topics/${s.id}/${g}" aria-label="${sections[g]}" ${g===active?'aria-current="page"':''}><span class="topic-index">${sectionDone(s,g)?icon('check',16):'0'+(i+1)}</span>${tabLabels[s.id][i]}</a>`).join('')}
+    </nav>
+    <section class="panel chapter-group" aria-label="${sections[active]}">${entriesFor(s,active)}</section>
+    ${finishSection(s,active,groups[index+1])}
     <section class="panel test-callout"><div><h2>${testLabel(s)}</h2><p>${s.lessons.length} вопросов${result?' · Последний результат '+result.right+' из '+result.total:''}</p></div>
       ${primary(state.attempts[s.id]?'Продолжить тест':'Открыть тест',action('/quiz/'+s.id),'target')}
       ${result?link('/result/'+s.id,'Результат','list'):''}</section>
+    ${s.id==='nvp'?`<section class="panel nvp-notes"><h2>Источники</h2><details class="nvp-plan"><summary>КТП на вторую четверть ${icon('down',18)}</summary>
+        <p>11 класс · 2026/27 учебный год</p>
+        <p>2 ноября — строи отделения. 9 и 16 ноября в плане указан только раздел «Технологическая подготовка».</p>
+        <p>23 ноября — основы вождения. 30 ноября — обязанности участников движения.</p>
+        <p>7 декабря — светофор и регулировщик. 14 и 21 декабря — дорожные знаки.</p>
+        <p>Темы про командира отделения, укрытия и экстремизм добавлены по записям класса.</p>
+      </details><p><a href="https://old.adilet.zan.kz/rus/docs/V2300033003">ПДД РК</a><a href="https://old.adilet.zan.kz/rus/docs/Z050000031_">Закон РК о противодействии экстремизму</a><a href="https://old.adilet.zan.kz/rus/docs/Z990000416_">Закон РК о противодействии терроризму</a></p></section>`:''}
   </main>`;
 }
 
-function algebraTopics(course,section) {
+function algebraTopics(course,section,focusId) {
   const variant=section==='variant';
   const sor=section==='sor';
-  const ids=['ALG-1','ALG-2','ALG-3'];
+  const ids=sectionIds(course);
   const active=ids.includes(section)?section:ids[0];
   const next=ids[ids.indexOf(active)+1];
-  const finished=sectionDone(course,active);
   return `<main id="main" class="page content-page algebra-page" tabindex="-1">
     <div class="algebra-title"><h1>Алгебра</h1>
     <nav class="algebra-modes" aria-label="Режим алгебры">
@@ -2182,10 +2391,11 @@ function algebraTopics(course,section) {
     </nav>
     <section aria-label="${sections[active]}">
       ${algebraTheory(active)}
+      <details class="panel chapter-group collection-details" ${focusId?'open':''}>
+        <summary>Примеры и самопроверка</summary>${entriesFor(course,active)}
+      </details>
     </section>
-    <div class="lesson-nav">
-    ${finished?`<span class="algebra-checked">${icon('check',18)} Тема пройдена</span>`:`<button class="secondary" data-action="complete-section">${icon('check',18)} Завершить тему</button>`}
-    ${primary(next?'Дальше':'Решить СОР',action('/topics/algebra/'+(next||'sor')))}</div>`}
+    ${finishSection(course,active,next)}`}
   </main>`;
 }
 
@@ -2223,40 +2433,16 @@ function practice(q,selection) {
   return `<p class="practice-prompt">${q.ask}</p>
     ${Array.isArray(q.correct)?'<p class="hint">Выбери все подходящие ответы.</p>':''}
     ${choiceRows(q,selection,!!selection,true)}
-    ${selection?feedback(q,selection)+`<button type="button" class="secondary" data-action="practice-reset">${icon('rotate',17)} Ещё раз</button>`:primary('Проверить','data-action="practice-check"','check',true)}`;
-}
-
-function study(s,l) {
-  const n=s.lessons.indexOf(l);
-  const p=progress(s);
-  return `<main id="main" class="page content-page study" tabindex="-1">
-    <div class="reading-head">
-      <div class="study-progress"><span>Тема ${n+1} из ${p.total}</span><span data-percent="${s.id}">${p.value}% пройдено</span></div>
-      ${track(p.value,'Пройденные темы',s.id)}
-    </div>
-    <article class="lesson" data-lesson="${l.id}">
-      <h1>${l.title}</h1><p class="lesson-idea">${l.idea}</p>
-      ${lessonFigure(l.id)}
-      ${l.formula?`<div class="formula">${l.formula}</div>`:''}
-      ${l.model?model(l.model):''}
-      <div class="example"><h2>${icon('bulb',19)} Пример</h2><p>${l.example}</p></div>
-      <details class="self-check"><summary>${icon('question',21)} Проверь себя ${icon('down',18)}</summary><div class="practice-body">${practice(l.question)}</div></details>
-    </article>
-    <nav class="lesson-nav reading-nav" aria-label="Навигация по урокам">
-      ${link(n?studyPath(s,s.lessons[n-1]):'/topics/'+s.id,'Назад','back')}
-      <a class="secondary chapters-link" href="#/topics/${s.id}" aria-label="Все темы">${icon('list',20)}<span>Темы</span></a>
-      ${primary(n===p.total-1?'Завершить':'Далее','data-action="next"',n===p.total-1?'check':'arrow')}
-    </nav>
-  </main>`;
+    ${selection?feedback(q,selection)+`<button type="button" class="secondary" data-action="practice-reset">${icon('rotate',17)} Ещё раз</button>`:primary('Проверить','type="button" data-action="practice-check"','check',true)}`;
 }
 
 function done(s) {
-  const p = progress(s);
+  const p = courseProgress(s);
   const missing = s.lessons.find(l=>!state.seen[s.id]?.includes(l.id));
   return `<main id="main" class="page content-page" tabindex="-1">${link('/topics/'+s.id,s.name,'left')}
-    <section class="panel summary-panel"><span class="summary-icon">${icon('check',32)}</span><h1>${missing?'Последняя тема пройдена':'Все темы пройдены'}</h1>
-    <p>${s.name} · ${p.seen} из ${p.total} тем</p>${track(p.value,'Прогресс предмета',s.id)}
-    <div class="button-row">${primary('К тесту',action('/quiz/'+s.id),'target')}${missing?link(studyPath(s,missing),'К пропущенной теме'):link('/','К предметам','home')}</div></section></main>`;
+    <section class="panel summary-panel"><span class="summary-icon">${icon('check',32)}</span><h1>${missing?'Раздел пройден':'Все разделы пройдены'}</h1>
+    <p>${s.name} · ${p.seen} из ${p.total} разделов</p>${track(p.value,'Прогресс предмета',s.id)}
+    <div class="button-row">${primary('К тесту',action('/quiz/'+s.id),'target')}${missing?link('/topics/'+s.id+'/'+missing.section,'К пропущенному разделу'):link('/','К предметам','home')}</div></section></main>`;
 }
 
 function quiz(s,attempt) {
@@ -2304,21 +2490,45 @@ function results(s) {
   </main>`;
 }
 
+function reviewGroup(s,id) {
+  return `<details class="recall" name="review-group">
+    <summary>${badge(s,true)}<span><strong>${sections[id]}</strong><small>${s.name}</small></span>${icon('chevron',17)}</summary>
+    <div class="recall-body">${s.lessons.filter(l=>l.section===id).map(l=>`
+      <article><h3>${l.title}</h3><p>${l.example}</p>${lessonFigure(l.id)}${l.formula||''}
+        ${link(studyPath(s,l),'К примеру','book')}</article>`).join('')}
+    </div>
+  </details>`;
+}
+
 function collection(kind, courseId) {
-  const reviewing = kind==='review';
-  const entries = courses.filter(s=>!courseId||s.id===courseId).flatMap(s=>s.lessons.filter(l=>reviewing||state.savedTopics.includes(l.id)).map(l=>[s,l]));
+  const reviewing=kind==='review';
+  const entries=courses.filter(s=>!courseId||s.id===courseId).flatMap(s=>reviewing
+    ? sectionIds(s).map(id=>reviewGroup(s,id))
+    : s.lessons.filter(l=>state.savedTopics.includes(l.id)).map(l=>topicRow(s,l,s.name)));
   return `<main id="main" class="page content-page" tabindex="-1">
-    <section class="page-heading"><h1>${reviewing?'Быстрое повторение':'Сложные темы'}</h1><p>${reviewing?'Открой карточку, чтобы вспомнить пример.':'Здесь лежат отмеченные тобой уроки.'}</p></section>
+    <section class="page-heading"><h1>${reviewing?'Быстрое повторение':'Сложные темы'}</h1><p>${reviewing?'Выбери раздел, чтобы повторить примеры.':'Здесь лежат отмеченные тобой примеры.'}</p></section>
     ${reviewing?`<div class="filters" aria-label="Фильтр по предмету"><a href="#/review" ${!courseId?'aria-current="page"':''}>Все</a>${courses.map(s=>`<a href="#/review/${s.id}" ${courseId===s.id?'aria-current="page"':''}>${s.name}</a>`).join('')}</div>`:''}
-    ${entries.length ? `<div class="panel topic-group">${entries.map(([s,l])=>reviewing?`<details class="recall"><summary>${badge(s,true)}<span><strong>${l.title}</strong><small>${s.name}</small></span>${icon('chevron',17)}</summary><div class="recall-body"><p>${l.example}</p>${lessonFigure(l.id)}${l.formula||''}${link(studyPath(s,l),'К уроку','book')}</div></details>`:topicRow(s,l,s.name)).join('')}</div>`:`<div class="panel empty">${icon('bookmark',28)}<h2>Пока пусто</h2><p>Нажми на закладку в уроке, чтобы вернуться к этой теме.</p>${link('/','Выбрать предмет','arrow')}</div>`}
+    ${entries.length?`<div class="panel topic-group">${entries.join('')}</div>`:`<div class="panel empty">${icon('bookmark',28)}<h2>Пока пусто</h2><p>Нажми на закладку рядом с заголовком в разделе.</p>${link('/','Выбрать предмет','arrow')}</div>`}
   </main>`;
 }
 
 function searchResults(query) {
   const simplify = str=>str.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
   const q = simplify(query);
-  const matches = courses.flatMap(s=>s.lessons.filter(l=>simplify(s.name+' '+l.title+' '+sections[l.section]).includes(q)).map(l=>[s,l]));
-  return matches.length?matches.slice(0,9).map(([s,l])=>topicRow(s,l,s.name)).join(''):`<p class="search-empty">По запросу «${escape(query)}» тем нет.</p>`;
+  const terms=q.split(/\s+/);
+  const tests=[
+    ['variant','СОЧ № 2 · Нулевой вариант','Разбор СОЧ 2 вариант задачи решения'],
+    ['sor','СОР № 1 · Степени и корни','СОР 1 задания проверка'],
+    ['ALG-3','Сдвиг графика','Сдвиг смещение графики степенных функций асимптоты']
+  ];
+  const match = text=>terms.every(term=>simplify(text).includes(term));
+  const shortcuts=q?tests.filter(([,title,tags])=>match('Алгебра '+title+' '+tags)).map(([path,title])=>
+    `<a class="topic-row" href="#/topics/algebra/${path}">${badge(courses[0],true)}<span><strong>${title}</strong><small>Алгебра</small></span>${icon('chevron',17)}</a>`):[];
+  const matches=courses.flatMap(s=>s.lessons
+    .filter(l=>!['сор','соч'].includes(q)&&match(s.name+' '+l.title+' '+sections[l.section]))
+    .map(l=>topicRow(s,l,s.name)));
+  const rows=[...shortcuts,...matches];
+  return rows.length?(q?rows:rows.slice(0,9)).join(''):`<p class="search-empty">По запросу «${escape(query)}» тем нет.</p>`;
 }
 
 
@@ -2393,25 +2603,24 @@ function render({focus=false}={}) {
   const previousProgress=snapshotProgress();
   const previousMotion=motionSnapshot(app);
   const before=current;
-  const [,route,id,lessonId] = location.hash.slice(1).split('/');
+  const [,route,id,requested] = location.hash.slice(1).split('/');
   const course = courses.find(s=>s.id===id);
+  const section=course?.lessons.find(l=>l.section===requested)?.section;
+  const sheet=course?.id==='algebra' && ['variant','sor'].includes(requested);
+  const lessonId=route==='topics' && course && !sheet ? section||course.lessons[0].section : requested;
   const page = ['topics','learn','quiz','result','done'].includes(route) && course
     ? route : ['saved','review'].includes(route) ? route : 'home';
-  const lesson = course?.lessons.find(l=>l.id===lessonId) || (course && resume(course));
+  const lesson = course?.lessons.find(l=>page==='topics'?l.section===lessonId:l.id===lessonId) || (course && resume(course));
   if (page==='learn') visit(course,lesson);
-  if (page==='quiz' && !state.attempts[id]) startAttempt(course);
-  current={page, course, lesson, section:lessonId,question:state.attempts[id]?.index};
-  if (page==='topics' && course.id==='algebra' && !['variant','sor'].includes(lessonId)) {
-    visit(course,course.lessons.find(l=>l.section===lessonId)||course.lessons[0]);
+  if (page==='quiz') {
+    if(!state.attempts[id]) startAttempt(course);
+    if(state.last!==id || !state.resumeQuiz) visit(course, resume(course),'quiz');
   }
-  if(page==='topics' && course.id==='algebra' && ['variant','sor'].includes(lessonId)) {
-    state.last=course.id;
-    state.algebraMode=lessonId;
-    save();
-  }
+  current={page,course,lesson,section:page==='learn'?lesson.section:lessonId,question:state.attempts[id]?.index};
+  if(page==='topics') visit(course,lesson,sheet?requested:'section');
   const screen = page==='home'?home()
     : page==='topics'?topics(course,lessonId)
-    : page==='learn'?study(course,lesson)
+    : page==='learn'?topics(course,lesson.section,lesson.id)
     : page==='done'?done(course)
     : page==='quiz'?quiz(course,state.attempts[id])
     : page==='result'?results(course)
@@ -2424,13 +2633,11 @@ function render({focus=false}={}) {
   app.querySelector('.sidebar').innerHTML=nav(page,course);
   app.querySelector('.topbar').innerHTML=topbar(page,course,lesson);
   app.dataset.page=page;
-  app.classList.toggle('reading',page==='learn'||page==='quiz');
+  app.classList.toggle('reading',page==='quiz');
   app.querySelector('#screen').innerHTML=screen;
+  prepareButtons(app);
   const main=app.querySelector('#main');
-  if(before?.page==='learn' && page==='learn' && before.course===course) {
-    const forward=course.lessons.indexOf(before.lesson)<course.lessons.indexOf(lesson);
-    main.classList.add(forward?'slide-next':'slide-back');
-  } else if(before?.page===page&&before.course===course&&before.section===lessonId){
+  if(before?.page===page&&before.course===course&&before.section===current.section){
     main.classList.add('unchanged');
   }
   if(before) animateProgress(previousProgress);
@@ -2440,7 +2647,11 @@ function render({focus=false}={}) {
   syncMenu();
   const changed=!main.classList.contains('unchanged')||before?.question!==current.question;
   motionAfter(app,previousMotion,changed);
-  if (focus) app.querySelector('#main').focus({preventScroll:true});
+  const entry=page==='learn' && main.querySelector('[data-lesson="'+lesson.id+'"]');
+  if(focus) (entry||main).focus({preventScroll:true});
+  if(entry) requestAnimationFrame(()=>{
+    if(entry.isConnected) entry.scrollIntoView({block:'start',behavior:'instant'});
+  });
 }
 
 function syncMenu() {
@@ -2481,15 +2692,30 @@ function showSearch() {
   if (dialog.open || menuOpen) return;
   previousFocus = document.activeElement;
   dialog.innerHTML = `<div class="search-head"><label>${icon('search')}<input type="search" placeholder="Название темы или предмета" aria-label="Название темы или предмета" autocomplete="off"></label><button class="icon-button" aria-label="Закрыть поиск" data-close>${icon('x')}</button></div><div id="matches">${searchResults('')}</div>`;
+  prepareButtons(dialog);
   dialog.showModal();
   dialog.querySelector('input').focus();
 }
 
 dialog.addEventListener('input',event=>{
-  if(event.target.matches('input')) dialog.querySelector('#matches').innerHTML=searchResults(event.target.value);
+  if(event.target.matches('input')) {
+    dialog.querySelector('#matches').innerHTML=searchResults(event.target.value);
+    dialog.scrollTop=0;
+  }
+});
+dialog.addEventListener('keydown',event=>{
+  if(event.target.matches('input') && !event.isComposing && event.key==='Enter') {
+    event.preventDefault();
+    dialog.querySelector('#matches a')?.click();
+  }
 });
 dialog.addEventListener('click',event=>{
-  if(event.target===dialog || event.target.closest('[data-close],a')) dialog.close();
+  const link=event.target.closest('a');
+  if(event.target===dialog || event.target.closest('[data-close]') || link) dialog.close();
+  if(link?.hash===location.hash) {
+    event.preventDefault();
+    render({focus:true});
+  }
 });
 dialog.addEventListener('close',()=>previousFocus?.focus());
 
@@ -2506,10 +2732,13 @@ app.addEventListener('click',event=>{
     if (target.hash === location.hash) app.querySelector('#main').focus();
   }
   if(target.dataset.route) {
+    if(target.dataset.advance) completeGroup(current.course,target.dataset.advance);
     go(target.dataset.route);
     return;
   }
-  const {course,lesson}=current;
+  const {course}=current;
+  const entry=target.closest('[data-lesson]');
+  const lesson=entry?course.lessons.find(l=>l.id===entry.dataset.lesson):current.lesson;
   const attempt=course && state.attempts[course.id];
   switch(target.dataset.action) {
     case 'menu': setMenu(true); break;
@@ -2517,11 +2746,12 @@ app.addEventListener('click',event=>{
     case 'search': showSearch(); break;
     case 'practice-check':
     case 'practice-reset': {
-      const selected=[...app.querySelectorAll('input[name=practice]:checked')].map(input=>+input.value);
+      const selected=[...entry.querySelectorAll('input[name=practice]:checked')].map(input=>+input.value);
       const checking=target.dataset.action==='practice-check';
       if(checking&&!selected.length) break;
       const box=target.closest('.practice-body');
       box.innerHTML=practice(lesson.question,checking?selected:undefined);
+      prepareButtons(box);
       const focusEl=box.querySelector(checking?'.explanation':'input');
       focusEl.focus({preventScroll:true});
       (checking?box.querySelector('[data-action=practice-reset]'):focusEl.closest('.answer')).scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'instant':'smooth'});
@@ -2536,18 +2766,18 @@ app.addEventListener('click',event=>{
     case 'complete-section': {
       const previous=snapshotProgress();
       const group=target.dataset.group||current.section||'ALG-1';
-      state.seen[course.id]=[...new Set([...(state.seen[course.id]||[]),...course.lessons.filter(l=>l.section===group).map(l=>l.id)])];
-      save();
+      completeGroup(course,group);
       const wrapper=target.parentElement;
       const sectionBadge=app.querySelector('.algebra-sections a[aria-current] .topic-index');
       if(sectionBadge) sectionBadge.innerHTML=icon('check',16);
-      target.outerHTML=`<span class="algebra-checked" role="status" tabindex="-1">${icon('check',18)} ${course.id==='nvp'?'Раздел пройден':'Тема пройдена'}</span>`;
+      target.outerHTML=`<span class="algebra-checked" role="status" tabindex="-1">${icon('check',18)} Раздел пройден</span>`;
       wrapper.querySelector('.algebra-checked').focus({preventScroll:true});
       app.querySelector('.sidebar').innerHTML=nav(current.page,course);
+      prepareButtons(app.querySelector('.sidebar'));
       const overview=app.querySelector('.overview');
       if(overview) {
-        const p=progress(course);
-        overview.firstElementChild.textContent=p.seen+' из '+p.total+' тем';
+        const p=courseProgress(course);
+        overview.firstElementChild.textContent=p.seen+' из '+p.total+' разделов';
         overview.querySelector('[data-percent]').textContent=p.value+'%';
         overview.querySelector('.track').setAttribute('aria-valuenow',p.value);
         overview.querySelector('.track').firstElementChild.style.setProperty('--progress',p.value+'%');
@@ -2562,12 +2792,6 @@ app.addEventListener('click',event=>{
       target.classList.toggle('marked',mark);
       target.title=mark?'Убрать из сложных тем':'Добавить в сложные темы';
       save();
-      break;
-    }
-    case 'next': {
-      complete(course,lesson);
-      const next=course.lessons[course.lessons.indexOf(lesson)+1];
-      go(next?`/learn/${course.id}/${next.id}`:'/done/'+course.id);
       break;
     }
     case 'quiz-check':
@@ -2591,6 +2815,7 @@ app.addEventListener('click',event=>{
       const wrong=attempt.ids.filter(id=>!score(course.lessons.find(l=>l.id===id).question,attempt.answers[id]));
       state.results[course.id]={right:attempt.ids.length-wrong.length,total:attempt.ids.length,wrong,answers:attempt.answers,retry:attempt.retry};
       delete state.attempts[course.id];
+      state.resumeQuiz=false;
       save();
       go('/result/'+course.id);
       break;
@@ -2629,7 +2854,8 @@ app.addEventListener('change',event=>{
       label.querySelector('.answer-check').innerHTML=on?icon('check',18):'';
     }
     if (event.target.name==='practice') {
-      app.querySelector('[data-action="practice-check"]').disabled=!app.querySelector('input[name=practice]:checked');
+      const box=event.target.closest('.practice-body');
+      box.querySelector('[data-action="practice-check"]').disabled=!box.querySelector('input[name=practice]:checked');
       return;
     }
   } else return;
@@ -2657,9 +2883,10 @@ document.addEventListener('keydown',event=>{
     event.preventDefault();
     showSearch();
   }
-  if(current.page==='learn' && !menuOpen) {
-    if(event.key==='ArrowRight') app.querySelector('[data-action="next"]').click();
-    if(event.key==='ArrowLeft') app.querySelector('.lesson-nav a').click();
+  if(['learn','topics'].includes(current.page) && !menuOpen) {
+    const active=app.querySelector('.algebra-sections a[aria-current]');
+    const next=event.key==='ArrowRight'?active?.nextElementSibling:event.key==='ArrowLeft'?active?.previousElementSibling:null;
+    if(next) {event.preventDefault();next.click();}
   }
 });
 mobile.addEventListener('change',()=>{
@@ -2668,15 +2895,28 @@ mobile.addEventListener('change',()=>{
 });
 
 app.addEventListener('toggle',event=>{
-  if(!event.target.matches('.self-check[open]')) return;
   const details=event.target;
-  const revealCheck=()=>{
-    if(details.isConnected&&details.open) details.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'instant':'smooth'});
+  if(details.matches('.recall[open]')) {
+    requestAnimationFrame(()=>{if(details.open) details.querySelector('summary').scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});});
+  }
+  if(!details.matches('.self-check[open]')) return;
+  // The pseudo-element can still have zero height on the first animation frame.
+  const body=details.querySelector('.practice-body');
+  const summary=details.querySelector('summary');
+  const reveal=()=>{
+    if(!details.isConnected || !details.open || body.querySelector('.explanation')) return;
+    const bottom=app.querySelector('.reading-nav')?.getBoundingClientRect().top??innerHeight;
+    if(details.getBoundingClientRect().bottom>bottom-10 || summary.getBoundingClientRect().top<app.querySelector('.topbar').offsetHeight) {
+      summary.scrollIntoView({block:'start',behavior:reducedMotion.matches?'instant':'smooth'});
+    }
   };
-  requestAnimationFrame(()=>{
-    const growth=details.getAnimations({subtree:true}).find(a=>a.transitionProperty==='height'||a.transitionProperty==='block-size');
-    if(growth) growth.finished.then(revealCheck,()=>{}); else revealCheck();
-  });
+  const started=performance.now();
+  function afterExpand(now) {
+    if(!details.isConnected || !details.open) return;
+    if(details.offsetHeight>=summary.offsetHeight+body.offsetHeight-1 || now-started>450) reveal();
+    else requestAnimationFrame(afterExpand);
+  }
+  requestAnimationFrame(afterExpand);
 },true);
 
 // Only handle a left swipe that begins inside the sheet, away from the screen edge.
@@ -2691,14 +2931,17 @@ app.addEventListener('touchend',event=>{
   gesture=null;
 },{passive:true});
 window.addEventListener('hashchange',()=>{
+  if(dialog.open) dialog.close();
   menuOpen=false;
-  render({focus:true});
   window.scrollTo(0,0);
+  render({focus:true});
 });
-bindButtonMotion();
+const prepareButtons=bindButtonMotion();
 bindInteractions(app);
 render();
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js?v=9').catch(()=>{});
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !document.querySelector('script[type=module][src]')) {
+  navigator.serviceWorker.register('./sw.js?v=10',{updateViaCache:'none'}).catch(()=>{});
+}
 
 </script>
 </head>
