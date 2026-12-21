@@ -1,4 +1,4 @@
-const cacheName = 'quarter-2-v10';
+const cacheName = 'quarter-2-v11';
 const root = new URL(self.registration.scope);
 const index = new URL('index.html',root);
 
