@@ -1,4 +1,4 @@
-const cacheName = 'quarter-2-v8';
+const cacheName = 'quarter-2-v9';
 const assets = ['./', './index.html'];
 
 self.addEventListener('install', event => {

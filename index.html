@@ -743,7 +743,9 @@ select,#sor input{border:1px solid #d2dfef;border-radius:14px;background:white;c
 .calculation {background:#f5f8fd}
 .worked-answer {border-radius:14px;gap:6px 15px;padding:8px 16px}
 .algebra-block-heading h2 {font-size:1.45rem}
-.shift-controls label {padding:15px 18px 6px}
+.shift-controls label {padding:15px 18px 6px;grid-template-rows:auto 1fr auto auto}
+.shift-controls .katex {display:inline-block;white-space:nowrap}
+.shift-controls label>span {align-self:center}
 .algebra-figure,.graph-grid figure {background:#f8faff;border-radius:17px;border-color:#edf0f6}
 .shift-head h3 {font-size:1.45rem}
 .sign-line {background:white;margin-block:12px}
@@ -1266,7 +1268,9 @@ function heroGraph() {
     <g fill="url(#hero-tint)"><path d="${branch(-1)}V203H198Z"/><path d="${branch(1)}V203H198Z"/></g>
     <g fill="none" stroke="url(#hero-ink)" stroke-width="3.2" stroke-linecap="round"><path class="hero-curve" pathLength="1" d="${branch(-1)}"/><path class="hero-curve" pathLength="1" d="${branch(1)}"/></g>
     <g fill="#0866e3" stroke="white" stroke-width="2"><circle cx="166" cy="171" r="4.9"/><circle cx="230" cy="171" r="4.9"/></g>
-    <text x="272" y="119" font-size="16" textLength="118" lengthAdjust="spacingAndGlyphs" font-family="Cambria Math,Georgia,serif" fill="#165ab9">y = (x + 2)<tspan dy="-11" font-size="15">−⅔</tspan><tspan dy="11"> − 4</tspan></text>
+    <foreignObject x="268" y="94" width="132" height="60">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="color:#165ab9;font-size:12.5px;padding-top:5px">${typeset('y=(x+2)^{-\\frac23}-4')}</div>
+    </foreignObject>
     <g fill="#4b6da5" font-size="13"><text x="176" y="68">−2</text><text x="270" y="220">−4</text><text x="270" y="20">y</text><text x="385" y="65">x</text></g>
   </svg>`;
 }
@@ -1518,7 +1522,7 @@ function shiftPlot(container) {
   ox.textContent=h?(h<0?'← Влево на ':'→ Вправо на ')+Math.abs(h):'Без сдвига';
   oy.textContent=k?(k<0?'↓ Вниз на ':'↑ Вверх на ')+Math.abs(k):'Без сдвига';
   container.querySelector('[data-expression]').innerHTML=eq;
-  container.querySelector('[data-x-rule]').innerHTML=typeset(h?inner+' = 0 \\Rightarrow x = '+h:'x = 0');
+  container.querySelector('[data-x-rule]').innerHTML=h?typeset(inner+' = 0')+' '+typeset('\\Rightarrow x = '+h):typeset('x = 0');
   container.querySelector('[data-y-rule]').innerHTML=typeset('\\Delta y = '+(outer.trim()||'0'));
   container.querySelector('.plot-key').classList.toggle('at-origin',!h&&!k);
   const plot=container.querySelector('[data-shift-plot]');
@@ -2694,7 +2698,7 @@ window.addEventListener('hashchange',()=>{
 bindButtonMotion();
 bindInteractions(app);
 render();
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js?v=8').catch(()=>{});
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('./sw.js?v=9').catch(()=>{});
 
 </script>
 </head>
